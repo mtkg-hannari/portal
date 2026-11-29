@@ -91,6 +91,8 @@ return [
 
 記事が1本もない間は、ビルド時に「No files found」という警告が出ますが、問題ありません（記事を追加すると出なくなります）。`_` で始まるファイルは公開されません。
 
+記事の挿絵は `src/assets/journal/` に置き、記事から `![説明](../../assets/journal/ファイル名.webp)` の形でリンクします。詳しくは `src/assets/journal/README.md` を参照してください。
+
 ## 構成
 
 ```
@@ -105,6 +107,7 @@ return [
 ├── scripts/make-og.mjs     OGP画像の生成
 └── src/
     ├── assets/images/      イラスト mco7-1〜6.webp（ビルド時に最適化される）
+    ├── assets/journal/     Journal 記事の挿絵（ビルド時に最適化される）
     ├── config.ts           フォーム送信先の設定
     ├── content.config.ts   Journal 記事の項目定義
     ├── content/journal/    Journal 記事（Markdown）
