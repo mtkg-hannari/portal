@@ -7,32 +7,32 @@ import detailB from "../assets/images/mco7-6.webp";
 
 const FIELDS = [
   {
-    title: "業務システム",
-    body: "受発注・在庫・顧客管理など、日々の業務を支えるシステムの設計・開発を行う分野です。",
+    title: "日々の業務を、もっと効率的に。",
+    body: "受発注、在庫、顧客情報などの管理や、繰り返し発生する作業の効率化。現場の業務に合ったシステムを考えます。",
   },
   {
-    title: "Webサービス",
-    body: "ブラウザで使うサービスの企画・設計・開発を行う分野です。小さく始めて育てる進め方を得意とします。",
+    title: "新しいサービスを、形にしたい。",
+    body: "アイデアの整理から、Webサービスやアプリケーションの設計・開発まで。小さく始め、事業の成長に合わせて発展できる仕組みを目指します。",
   },
   {
-    title: "Webサイト",
-    body: "企業サイトやランディングページの制作と、その後の運用・改善を行う分野です。",
+    title: "Webサイトを、もっと事業に役立てたい。",
+    body: "企業サイトやランディングページの制作・改善を通じて、サービスの魅力を伝え、お客様との接点づくりを支援します。",
   },
   {
-    title: "ITコンサルティング",
-    body: "要件定義や技術選定など、開発の前段にある計画づくりを支援する分野です。",
+    title: "今あるシステムを、見直したい。",
+    body: "既存システムの改修やクラウド環境の見直し、運用コストやセキュリティの改善など、現在の課題に合わせた対応を検討します。",
   },
 ];
 ---
 
 <section id="works" class="bg-[var(--surface-alt)] py-20 sm:py-28">
   <div class="mx-auto max-w-6xl px-5 sm:px-8">
-    <SectionHeading index="04" label="Works" title="仕事の分野" />
+    <SectionHeading index="04" label="Works / Solutions" title="こんな「こうしたい」を支えます。" />
     <Reveal>
-      <p class="mt-8 max-w-2xl leading-loose text-[var(--text)]">
-        取り組んでいる仕事を、分野ごとにご紹介します。
-        個別の導入事例や顧客名は掲載していません。具体的なご相談は、お問い合わせフォームからお寄せください。
-      </p>
+      <div class="mt-8 max-w-2xl space-y-4 leading-loose text-[var(--text)]">
+        <p>日々の業務を効率化したい。新しいサービスを始めたい。既存の仕組みを改善したい。</p>
+        <p>さまざまなビジネスの課題に、適切な技術と設計で応えます。</p>
+      </div>
     </Reveal>
     <div class="mt-10 grid gap-px border border-[var(--border)] bg-[var(--border)] sm:grid-cols-2">
       {
@@ -46,6 +46,9 @@ const FIELDS = [
         ))
       }
     </div>
+    <p class="mt-5 text-sm leading-relaxed text-[var(--dim)]">
+      ※個別の案件やお客様の情報は、守秘義務に配慮して取り扱っています。
+    </p>
     <div class="mt-10 grid gap-6 sm:grid-cols-2">
       <Reveal>
         <ParallaxImage

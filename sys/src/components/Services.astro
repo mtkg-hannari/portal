@@ -7,23 +7,35 @@ import img from "../assets/images/mco7-3.webp";
 const SERVICES = [
   {
     no: "01",
-    title: "ソフトウェア・Web開発",
-    body: "業務システム、Webサービス、Webサイトの設計・開発を行います。要件定義から実装、公開後の保守までを一貫して担い、「作って終わり」にならない仕組みをお渡しします。",
-    items: ["業務システムの開発", "Webサービス・Webサイトの制作", "既存システムの改修・保守"],
+    title: "業務改善・ITコンサルティング",
+    tagline: "仕事の流れを整え、より良い方法を考える。",
+    paragraphs: ["現在の業務や運用の流れを整理し、課題や改善の余地を見つけます。", "システム化ありきではなく、業務の見直しも含めて、目的や予算に合った解決方法を提案します。"],
+    items: ["業務・運用フローの整理と改善提案", "課題の分析、要件の整理", "IT活用・技術選定の支援"],
   },
   {
     no: "02",
-    title: "ITコンサルティング",
-    body: "開発に入る前の、計画づくりの段階を支援します。業務の棚卸しと要件の整理、技術選定、開発計画の策定など、「何を、どの順序で作るか」を一緒に決めていきます。",
-    items: ["要件定義・計画策定の支援", "技術選定・進め方の助言", "業務プロセスの整理"],
+    title: "システム設計・開発",
+    tagline: "やりたいことを、使いやすい仕組みに。",
+    paragraphs: ["業務システムやWebサービス、アプリケーションの設計・開発を行います。", "使う人の視点を大切に、必要な機能を見極めながら、安全性や将来の拡張性にも配慮したシステムを構築します。"],
+    items: ["業務システム・Webサービスの開発", "Webサイト・アプリケーションの制作", "既存システムの改修・機能拡張"],
+  },
+  {
+    no: "03",
+    title: "インフラ構築・運用支援",
+    tagline: "安心して使い続けられる環境をつくる。",
+    paragraphs: ["システムを支えるクラウドやサーバーなどの基盤を、用途や規模に合わせて設計・構築します。", "セキュリティ、安定性、運用負荷、継続的なコストを考慮し、無理なく運用できる環境づくりを支援します。"],
+    items: ["クラウド・サーバー環境の設計と構築", "セキュリティ・認証基盤の整備", "システムの導入・保守・運用改善"],
   },
 ];
 ---
 
 <section id="services" class="bg-[var(--surface)] py-20 sm:py-28">
   <div class="mx-auto max-w-6xl px-5 sm:px-8">
-    <SectionHeading index="02" label="Services" title="サービス" />
-    <div class="mt-10 grid gap-10 lg:grid-cols-5 lg:gap-14">
+    <SectionHeading index="02" label="Services" title="課題の整理から、システムの運用まで。" />
+    <p class="mt-6 max-w-3xl leading-loose text-[var(--text)]">
+      ビジネスの課題や実現したいことに合わせて、業務の見直しから技術選定、システム構築、導入後の運用まで、一貫して支援します。
+    </p>
+    <div class="mt-10 grid items-start gap-10 lg:grid-cols-5 lg:gap-14">
       <div class="space-y-12 lg:col-span-3">
         {
           SERVICES.map((service, i) => (
@@ -33,7 +45,10 @@ const SERVICES = [
                 <h3 class="mt-2 text-xl font-medium tracking-[0.1em] text-[var(--deep)] sm:text-2xl">
                   {service.title}
                 </h3>
-                <p class="mt-4 leading-loose text-[var(--text)]">{service.body}</p>
+                <p class="mt-4 font-medium leading-loose text-[var(--deep)]">{service.tagline}</p>
+                <div class="mt-4 space-y-4 leading-loose text-[var(--text)]">
+                  {service.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+                </div>
                 <ul class="mt-5 space-y-2">
                   {service.items.map((item) => (
                     <li class="flex items-baseline gap-3 text-sm tracking-[0.06em] text-[var(--text)]">
@@ -53,7 +68,7 @@ const SERVICES = [
         <ParallaxImage
           src={img}
           alt="建物の内観をモチーフとしたイラスト"
-          class="aspect-[4/3] w-full lg:aspect-auto lg:h-full lg:min-h-[420px]"
+          class="aspect-[4/3] w-full lg:aspect-auto lg:h-[420px]"
           strength={16}
           sizes="(min-width: 1024px) 460px, 100vw"
         />

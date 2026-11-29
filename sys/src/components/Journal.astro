@@ -9,17 +9,17 @@ const THEMES = [
   {
     label: "Design",
     title: "設計の話",
-    body: "要件定義や画面設計、構造の考え方など、ものづくりの前段で考えていることを書きます。",
+    body: "業務の整理、使いやすいシステムの考え方、長く使える仕組みを設計するための工夫。",
   },
   {
     label: "Technology",
     title: "技術の話",
-    body: "開発で使う技術や道具について、実際に検証したことや選定の理由をまとめます。",
+    body: "クラウド、AI、Web・アプリケーション開発など、技術の特徴や選定の考え方、実際の検証結果。",
   },
   {
     label: "Work",
     title: "仕事の話",
-    body: "小さな会社の開発の進め方や、案件を通じて学んだことを記録します。",
+    body: "開発の進め方や業務改善のヒント、日々の仕事の中で気づいたこと。",
   },
 ];
 
@@ -32,12 +32,12 @@ const fmt = new Intl.DateTimeFormat("ja-JP", { year: "numeric", month: "long", d
 ---
 
 <section id="journal" class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-  <SectionHeading index="05" label="Journal" title="ジャーナル" />
+  <SectionHeading index="05" label="Journal" title="技術と、より良い仕組みづくりの話。" />
   <Reveal>
-    <p class="mt-8 max-w-2xl leading-loose text-[var(--text)]">
-      日々の仕事で考えたことを書き留める場所です。
-      {posts.length > 0 ? "最近の記事と、扱うテーマをご紹介します。" : "記事は順次公開していきます。ここでは、扱うテーマをご紹介します。"}
-    </p>
+    <div class="mt-8 max-w-2xl space-y-4 leading-loose text-[var(--text)]">
+      <p>日々の開発や技術検証を通じて得た知識、システムをつくるうえで大切にしている考え方を紹介します。</p>
+      <p>専門的な技術の話だけでなく、ITをビジネスにどう活かすかについても発信していきます。</p>
+    </div>
   </Reveal>
 
   {
