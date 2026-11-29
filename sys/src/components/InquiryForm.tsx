@@ -4,7 +4,7 @@ import { CONTACT_EMAIL, FORM_ENDPOINT } from "../config";
 type Topic = "software" | "consulting" | "other";
 
 const TOPIC_LABELS: Record<Topic, string> = {
-  software: "ソフトウェア・Web開発",
+  software: "Web／クラウド／アプリ開発",
   consulting: "ITコンサルティング",
   other: "その他",
 };
@@ -198,7 +198,7 @@ export default function InquiryForm() {
           value={topic}
           onChange={(e) => setTopic(e.target.value as Topic)}
         >
-          <option value="software">ソフトウェア・Web開発</option>
+          <option value="software">Web／クラウド／アプリ開発</option>
           <option value="consulting">ITコンサルティング</option>
           <option value="other">その他</option>
         </select>

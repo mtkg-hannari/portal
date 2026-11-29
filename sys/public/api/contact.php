@@ -30,9 +30,19 @@ const SUBJECT_PREFIX = '[はんなりdev] ';
 const ALLOWED_ORIGINS = ['https://hannari.dev', 'https://www.hannari.dev'];
 const RATE_LIMIT_SECONDS = 60;              // 同じ IP から続けて送れない秒数
 const MAX_BODY_BYTES = 32768;
+// Cloudflare の公開 IP 範囲（2026-11-29 取得）。変わった場合は更新します。
+// https://www.cloudflare.com/ips-v4  https://www.cloudflare.com/ips-v6
+const CLOUDFLARE_RANGES = [
+    '173.245.48.0/20', '103.21.244.0/22', '103.22.200.0/22', '103.31.4.0/22',
+    '141.101.64.0/18', '108.162.192.0/18', '190.93.240.0/20', '188.114.96.0/20',
+    '197.234.240.0/22', '198.41.128.0/17', '162.158.0.0/15', '104.16.0.0/13',
+    '104.24.0.0/14', '172.64.0.0/13', '131.0.72.0/22',
+    '2400:cb00::/32', '2606:4700::/32', '2803:f800::/32', '2405:b500::/32',
+    '2405:8100::/32', '2a06:98c0::/29', '2c0f:f248::/32',
+];
 
 const TOPIC_LABELS = [
-    'software' => 'ソフトウェア・Web開発',
+    'software' => 'Web／クラウド／アプリ開発',
     'consulting' => 'ITコンサルティング',
     'other' => 'その他',
 ];
@@ -54,6 +64,36 @@ function field(array $data, string $key): string
 {
     $v = $data[$key] ?? '';
     return is_string($v) ? trim($v) : '';
+}
+
+/** IP アドレスが CIDR 形式の範囲（IPv4 / IPv6）に含まれるか。 */
+function ipInRange(string $ip, string $cidr): bool
+{
+    [$base, $bits] = explode('/', $cidr);
+    $a = @inet_pton($ip);
+    $b = @inet_pton($base);
+    if ($a === false || $b === false || strlen($a) !== strlen($b)) return false;
+    $bytes = intdiv((int) $bits, 8);
+    $rest = (int) $bits % 8;
+    if (substr($a, 0, $bytes) !== substr($b, 0, $bytes)) return false;
+    if ($rest === 0) return true;
+    $mask = (0xFF << (8 - $rest)) & 0xFF;
+    return (ord($a[$bytes]) & $mask) === (ord($b[$bytes]) & $mask);
+}
+
+/**
+ * 訪問者の IP。接続元が Cloudflare の場合だけ CF-Connecting-IP を使う。
+ * それ以外から届いたヘッダーは誰でも偽れるため、使わない。
+ */
+function clientIp(): string
+{
+    $remote = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+    $forwarded = $_SERVER['HTTP_CF_CONNECTING_IP'] ?? '';
+    if (filter_var($forwarded, FILTER_VALIDATE_IP) === false) return $remote;
+    foreach (CLOUDFLARE_RANGES as $range) {
+        if (ipInRange($remote, $range)) return $forwarded;
+    }
+    return $remote;
 }
 
 // --- リクエストの形式 ------------------------------------------------------
@@ -125,7 +165,7 @@ $company = $stripControls($company);
 
 // --- 連続送信の制限 ----------------------------------------------------------
 
-$ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+$ip = clientIp();
 $stamp = sys_get_temp_dir() . '/hannari-contact-' . hash('sha256', $ip . '|' . __FILE__);
 if (is_file($stamp) && time() - (int) filemtime($stamp) < RATE_LIMIT_SECONDS) {
     header('Retry-After: ' . RATE_LIMIT_SECONDS);
