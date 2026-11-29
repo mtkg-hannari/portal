@@ -1,7 +1,8 @@
 # dev-plan-005 お問い合わせフォームの送信
 
 作成日 2026-11-29  
-対象 `portal/sys` のトップページ `#contact`
+対象 `portal/sys` のトップページ `#contact`  
+作業報告 `result/dev-plan-005-contact-form-report.md`（サービスの役割、送信方式の比較、トラブルシュート、Tips）
 
 ## 目的
 
