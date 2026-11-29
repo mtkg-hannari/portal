@@ -2,25 +2,23 @@
 //  お問い合わせフォームの送信先設定
 // ============================================================
 //
-// このプロジェクトは完全に静的なサイトとしてビルドされます。
-// フォームの送信先は、ご自身の環境に合わせてここで設定してください。
+// サイトは静的ファイルとしてビルドし、フォームの受付だけを
+// public/api/contact.php（さくらのレンタルサーバーの PHP）で行います。
+// 受信するメールアドレスは、このファイルではなくサーバー上の
+// ~/hannari-contact-config.php に設定します（contact-config.example.php 参照）。
 //
 // ■ FORM_ENDPOINT
 //   フォームの内容を JSON で POST する先の URL です。
-//   例: Formspree / Basin / 自前の CGI や API エンドポイント など、
-//   JSON を受け取れるフォームハンドラの URL を指定してください。
+//   成功時は {"ok": true} を含む JSON が返る必要があります。
 //   送信される JSON の形式:
 //     { "name": string, "email": string, "company": string,
-//       "topic": "software" | "consulting" | "other", "message": string }
+//       "topic": "software" | "consulting" | "other", "message": string,
+//       "website": string（ボット対策の見えない欄。通常は空） }
 //
 // ■ CONTACT_EMAIL（mailto フォールバック）
-//   FORM_ENDPOINT が空の場合に使われます。ここにメールアドレスを
+//   FORM_ENDPOINT を空にした場合に使われます。ここにメールアドレスを
 //   設定すると、送信ボタンでメールソフトが開き、入力内容が本文に
-//   入った状態で送信できるようになります。
+//   入った状態で送信できるようになります。アドレスは公開されます。
 //
-// ■ 両方とも空の場合
-//   フォームは「送信先が未設定です」という案内を表示します。
-//   公開前に必ずどちらかを設定してください。
-//
-export const FORM_ENDPOINT = "";
-export const CONTACT_EMAIL = "";
+export const FORM_ENDPOINT: string = `${import.meta.env.BASE_URL}api/contact.php`;
+export const CONTACT_EMAIL: string = "";

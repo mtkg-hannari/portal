@@ -1,6 +1,6 @@
 # はんなりdev ポータル（Astro / 静的サイト）
 
-はんなりdev のランディングページです。**Astro** で書き、ビルドすると**完全な静的ファイル**（HTML・CSS・JS・画像）になります。サーバー側のプログラムやデータベースは不要で、さくらのレンタルサーバーにそのままアップロードできます。
+はんなりdev のランディングページです。**Astro** で書き、ビルドすると**完全な静的ファイル**（HTML・CSS・JS・画像）になります。サーバー側のプログラムはお問い合わせフォームの受付（`public/api/contact.php`）だけで、データベースは使いません。さくらのレンタルサーバーにそのままアップロードできます。
 
 - デザイン: カラー「浅葱と砂」× フォント「丸ゴシック（M PLUS Rounded 1c）」で確定
 - 構成: トップページ／Journal（記事一覧・記事ページ）／プライバシーポリシー／404 ページ
@@ -39,12 +39,29 @@ npm run og         # OGP画像（public/og.jpg）をトップのイラストか�
 
 ## お問い合わせフォームの送信先設定（重要）
 
-静的サイトなので、送信先はご自身で用意する必要があります。`src/config.ts` の2つの定数で設定します。
+フォームの内容は `public/api/contact.php` が受け取り、メールで送ります（さくらのレンタルサーバーの PHP 8）。保存はしません。
 
-| 定数 | 意味 |
-| --- | --- |
-| `FORM_ENDPOINT` | フォーム内容を JSON で POST する先の URL（Formspree、Basin など）。 |
-| `CONTACT_EMAIL` | `FORM_ENDPOINT` が空のときのフォールバック。設定すると、送信ボタンでメールソフトが開き、入力内容が本文に入ります。 |
+受信するメールアドレスは、サーバーの設定ファイル `~/hannari-contact-config.php` に書きます。**初回の公開前に一度だけ**作成してください。見本は `contact-config.example.php` です。
+
+```php
+<?php
+return [
+    'to' => 'you@example.com',
+];
+```
+
+- 置き場所は**ホームディレクトリ直下**です。`~/www/` の中は公開されるため、置かないでください。`contact.php` は自分の 3 つ上のフォルダ（`~/www/<ドメイン>/api/` から見てホーム）を読みます。公開フォルダの階層が違う場合は `contact.php` を調整します。
+- アップロードの対象外なので、ビルドや再アップロードをしても設定は消えません。
+- ファイルがないと送信されず、フォームには「送信できませんでした」と表示されます。
+- このリポジトリは公開されています。実際のアドレスを入れたファイルはコミットしないでください。
+
+| 設定 | 場所 | 意味 |
+| --- | --- | --- |
+| `to` | `~/hannari-contact-config.php`（サーバー） | 受信するメールアドレス。 |
+| `FROM_ADDRESS` | `public/api/contact.php` | 送信元（既定: `noreply@hannari.dev`）。 |
+| `ALLOWED_ORIGINS` | 同上 | 送信を受け付けるサイトの URL。ドメインを変えたら書き換えます。 |
+| `FORM_ENDPOINT` | `src/config.ts` | 送信先の URL（既定: `/api/contact.php`）。 |
+| `CONTACT_EMAIL` | `src/config.ts` | `FORM_ENDPOINT` を空にした場合の mailto フォールバック。 |
 
 送信される JSON の形式:
 
@@ -54,11 +71,14 @@ npm run og         # OGP画像（public/og.jpg）をトップのイラストか�
   "email": "メールアドレス",
   "company": "会社名・団体名（任意）",
   "topic": "software | consulting | other",
-  "message": "お問い合わせ内容"
+  "message": "お問い合わせ内容",
+  "website": "（ボット対策の見えない欄。通常は空）"
 }
 ```
 
-**両方とも空のまま公開すると、フォームは「送信先が未設定です」という案内を表示します。** 公開前に必ずどちらかを設定し、設定後は再ビルドしてください。
+- 成功の応答は `{"ok": true}` です。同じ IP からの送信は 60 秒に 1 回までです。
+- `npm run dev` と `npm run preview` では PHP が動かないため、送信は失敗の表示になります。
+- 公開後の確認: ① ブラウザーで `/api/contact.php` を開き、`{"ok":false,"error":"method_not_allowed"}` が出ること（PHP のソースが表示される場合は PHP が動いていないので、すぐに削除してください）。② フォームからテスト送信し、メールが届くこと（迷惑メールフォルダも確認）。
 
 ## Journal（記事）の書き方
 
@@ -79,6 +99,7 @@ npm run og         # OGP画像（public/og.jpg）をトップのイラストか�
 ├── package.json
 ├── public/                 そのまま dist/ にコピーされるファイル
 │   ├── .htaccess           さくら（Apache）向け: 404・圧縮・キャッシュ・ヘッダー
+│   ├── api/contact.php     お問い合わせフォームの受付（メール送信）
 │   ├── favicon.svg         仮のアイコン（差し替え可）
 │   └── og.jpg              SNS共有用の画像（npm run og で再生成）
 ├── scripts/make-og.mjs     OGP画像の生成

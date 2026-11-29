@@ -11,7 +11,7 @@
 
 ## Project overview
 
-はんなりdev portal: a landing page built with **Astro** and output as fully static files (HTML, CSS, JS, images). No server-side code or database. It is uploaded as-is to a Sakura rental server.
+はんなりdev portal: a landing page built with **Astro** and output as fully static files (HTML, CSS, JS, images). The only server-side code is the contact form handler `sys/public/api/contact.php` (PHP, sends mail); there is no database. It is uploaded as-is to a Sakura rental server.
 
 - Remote: https://github.com/mtkg-hannari/portal.git (branch `main`)
 - Public URL is `SITE` in `sys/astro.config.mjs` (default `https://hannari.dev`, also settable with the `SITE_URL` env var).
@@ -51,6 +51,7 @@ npm run og       # regenerate public/og.jpg
 - Upload the **contents** of `dist/` (not the folder itself) to the public folder on the server, including the dotfile `.htaccess`.
 - `_astro/` file names change on every build. Delete the old `_astro/` before uploading.
 - The site assumes it sits at the domain root. For a subfolder, set `base` in `astro.config.mjs` and adjust `ErrorDocument` in `public/.htaccess`.
+- The contact form reads its destination address from `~/hannari-contact-config.php` on the server (outside `~/www/`; sample: `sys/contact-config.example.php`). It is created once and not part of uploads. The repo is public, so never commit the real address in a config file. PHP does not run under `npm run dev` / `preview`.
 - See `sys/README.md` for details, including the contact form destination setup.
 
 ## Stack

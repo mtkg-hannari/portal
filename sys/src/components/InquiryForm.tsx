@@ -27,6 +27,7 @@ export default function InquiryForm() {
   const [company, setCompany] = useState("");
   const [topic, setTopic] = useState<Topic>("software");
   const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState(""); // ボット対策の見えない欄
   const [errors, setErrors] = useState<Errors>({});
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
@@ -48,6 +49,7 @@ export default function InquiryForm() {
       company: company.trim(),
       topic,
       message: message.trim(),
+      website,
     };
 
     // 送信先が設定されている場合: JSON で POST します。
@@ -59,13 +61,16 @@ export default function InquiryForm() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
         });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        if (res.status === 429) {
+          setErrors({ submit: "続けて送信することはできません。1分ほど待ってからお試しください。" });
+          return;
+        }
+        // PHP が実行されずにファイルがそのまま返る場合などを「送信済み」にしないため、本文も確認します。
+        const result: { ok?: boolean } = await res.json();
+        if (!res.ok || result.ok !== true) throw new Error(`HTTP ${res.status}`);
         setSent(true);
       } catch {
-        setErrors({
-          submit:
-            "送信できませんでした。時間をおいてもう一度お試しいただくか、メールでご連絡ください。",
-        });
+        setErrors({ submit: "送信できませんでした。時間をおいてもう一度お試しください。" });
       } finally {
         setSending(false);
       }
@@ -103,6 +108,7 @@ export default function InquiryForm() {
     setCompany("");
     setTopic("software");
     setMessage("");
+    setWebsite("");
     setErrors({});
     setSent(false);
   };
@@ -213,6 +219,19 @@ export default function InquiryForm() {
           aria-invalid={errors.message ? true : undefined}
         />
         {errors.message && <p className="mt-2 text-sm text-[var(--error)]">{errors.message}</p>}
+      </div>
+
+      {/* ボット対策: 画面にも読み上げにも出ない欄。入力があるとサーバー側で破棄します。 */}
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="inq-website">この欄は入力しないでください</label>
+        <input
+          id="inq-website"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+        />
       </div>
 
       {errors.submit && (

@@ -5,6 +5,13 @@
 # 独自の 404 ページ
 ErrorDocument 404 /404.html
 
+# 親フォルダ（~/www/.htaccess）の書き換えルールを引き継がない
+#  公開フォルダが ~/www/ の中にあると、親の WordPress 用ルールが適用され、
+#  存在しない URL が繰り返し書き換えられて 500 エラーになるため。
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+</IfModule>
+
 # 文字コード
 AddDefaultCharset UTF-8
 
