@@ -6,7 +6,11 @@ import { z } from "astro/zod";
 // 一覧（/journal/）と詳細（/journal/<ファイル名>/）が自動生成されます。
 // ファイル名が _ で始まるもの（_template.md）は公開されません。
 const journal = defineCollection({
-  loader: glob({ pattern: "**/[^_]*.md", base: "./src/content/journal" }),
+  loader: glob({
+    pattern: "**/[^_]*.md",
+    base: "./src/content/journal",
+    generateId: ({ entry }) => entry.split("/").pop()!.replace(/^\d{4}-\d{2}-\d{2}-/, "").replace(/\.md$/, ""),
+  }),
   schema: z.object({
     title: z.string(),
     description: z.string(),

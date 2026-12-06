@@ -84,7 +84,7 @@ return [
 
 記事は Markdown ファイルです。管理画面はありません。
 
-1. `src/content/journal/_template.md` をコピーし、`記事の英数字名.md`（例: `what-is-requirements-definition.md`）として同じフォルダに保存します。ファイル名がそのまま URL（`/journal/記事の英数字名/`）になります。
+1. `src/content/journal/_template.md` をコピーし、作成日に合わせて `src/content/journal/YYMM/YYYY-MM-DD-記事の英数字名.md` に保存します。例: `2611/2026-11-22-what-is-requirements-definition.md`。公開URLは `/journal/記事の英数字名/` なので、英数字名は全記事で一意にします。
 2. 先頭の設定（タイトル・要約・日付・カテゴリ）を書き換え、本文を書きます。
 3. 公開する準備ができたら `draft: false` にします（`true` の間はビルドに含まれません）。
 4. `npm run build` → `dist/` をアップロード。トップページの Journal 欄（最新3本）、`/journal/`（一覧）、記事ページ、sitemap が自動で更新されます。

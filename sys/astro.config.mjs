@@ -9,8 +9,8 @@ import { readdirSync } from "node:fs";
 const SITE = process.env.SITE_URL ?? "https://hannari.dev";
 
 // Journal に公開記事（_ で始まらない .md）が1本もない間は、記事一覧ページを sitemap に含めない。
-const hasJournalPosts = readdirSync(new URL("./src/content/journal/", import.meta.url)).some(
-  (f) => f.endsWith(".md") && !f.startsWith("_"),
+const hasJournalPosts = readdirSync(new URL("./src/content/journal/", import.meta.url), { recursive: true, withFileTypes: true }).some(
+  (f) => f.isFile() && f.name.endsWith(".md") && !f.name.startsWith("_"),
 );
 
 // さくらのレンタルサーバー向けの完全な静的サイト（SSR アダプタは使わない）。
